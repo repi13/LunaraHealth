@@ -1,450 +1,189 @@
-# HealthFlow — Regras de Negócio
+﻿# Lunara — Regras de Negócio
 
-**Versão:** 0.1
 
-**Status:** Em validação
 
-**Módulo:** Gestão de Equipes CNES
+**Versão:** 0.2
 
-## 1. Objetivo
 
-Documentar as regras utilizadas na importação,
 
-comparação, classificação e validação das equipes.
+**Status:** Em desenvolvimento
 
-As regras administrativas e normativas deverão
 
-ser avaliadas independentemente.
 
-## 2. Regras gerais
+## 1. Regras gerais
 
-| Código | Regra |
-| --- | --- |
-| RN-001 | Identificar estabelecimentos pelo CNES. |
-| RN-002 | Identificar equipes pelo INE. |
-| RN-003 | Identificar profissionais, CBOs e cargas horárias. |
-| RN-004 | Não presumir identidade quando houver registros ambíguos. |
-| RN-005 | Organizar os registros por competência. |
-| RN-006 | Identificar entradas e saídas de profissionais. |
-| RN-007 | Identificar alterações de CBO e carga horária. |
-| RN-008 | Impedir duplicidade de registros. |
-| RN-009 | Preservar observações administrativas. |
-| RN-010 | Exigir revisão antes de consolidar alterações. |
 
-## 3. Classificação administrativa
 
-### Completa
+- **RN-001:** O sistema deverá manter os dados de cada computador em uma base local independente.
 
-Equipe que atende aos requisitos administrativos
+- **RN-002:** As informações importadas deverão ser preservadas para permitir consultas e comparações históricas.
 
-de composição e carga horária.
+- **RN-003:** Alterações relevantes deverão ser registradas para fins de auditoria.
 
-### Mínima
+- **RN-004:** O acesso às funcionalidades deverá respeitar as permissões do perfil autenticado.
 
-Equipe que possui composição básica, mas não
+- **RN-005:** Dados pessoais reais não deverão ser utilizados nos testes de desenvolvimento.
 
-atinge todos os requisitos administrativos.
 
-### Incompleta
 
-Equipe que não atende aos requisitos essenciais
+## 2. Gestão de Equipes CNES
 
-de composição definidos para sua modalidade.
 
-### Inativa
 
-Equipe confirmada como desativada ou não utilizada.
+### Importação e comparação
 
-### A confirmar
 
-Equipe cuja situação não pode ser determinada
 
-com os dados disponíveis.
+- **RN-006:** A comparação deverá considerar a competência dos arquivos importados.
 
-Na exportação para a diretoria, as classificações
+- **RN-007:** Os registros importados deverão ser comparados com a base interna e com competências anteriores.
 
-Mínima e Incompleta serão apresentadas como Mínima.
+- **RN-008:** Equipes identificadas como novas deverão aguardar aprovação antes de serem inseridas definitivamente na base interna.
 
-Equipes inativas não deverão gerar alertas de
+- **RN-009:** Equipes alteradas deverão apresentar as diferenças identificadas em relação aos dados anteriores.
 
-composição.
+- **RN-010:** A ausência de uma equipe em uma nova importação deverá ser apresentada para análise, sem exclusão automática do histórico.
 
-## 4. Regras administrativas por tipo de equipe
+- **RN-011:** Os identificadores CNES e INE deverão ser utilizados para auxiliar a identificação e o relacionamento dos registros.
 
-As regras desta seção representam critérios
 
-operacionais levantados durante o planejamento.
 
-Não devem ser interpretadas como confirmação
+### Composição e classificação
 
-de regularidade perante o Ministério da Saúde.
 
-### 4.1 eSF — Código 70
 
-| Requisito | Carga horária |
-| --- | --- |
-| Médico | 40h |
-| Enfermeiro | 40h |
-| Técnico ou auxiliar de enfermagem | 40h |
-| Total da equipe | 200h |
+- **RN-012:** A situação cadastral e a situação da composição da equipe deverão ser avaliadas separadamente.
 
-- Deve existir pelo menos um profissional de
+- **RN-013:** A classificação administrativa poderá considerar as categorias Completa, Mínima, Incompleta, Inativa e Aguardando confirmação.
 
-  cada categoria obrigatória com 40h.
+- **RN-014:** Equipes classificadas como Mínima ou Incompleta deverão ser apresentadas como Mínima na exportação administrativa.
 
-- Profissionais adicionais podem possuir
+- **RN-015:** A classificação deverá considerar as regras aplicáveis ao tipo de equipe.
 
-  cargas horárias inferiores.
+- **RN-016:** A ausência de um profissional ou de uma informação deverá ser apresentada como pendência quando impedir a confirmação da composição.
 
-- ACS não é obrigatório na avaliação
+- **RN-017:** Profissionais com afastamento ou licença, sem desligamento do vínculo, não deverão ser considerados automaticamente excluídos da composição administrativa.
 
-  administrativa geral do setor.
+- **RN-018:** A carga horária vinculada a um estabelecimento não deverá ser presumida como exclusiva de uma única equipe sem confirmação dessa informação.
 
-- Exigências normativas e exceções relativas
 
-  aos ACS serão avaliadas separadamente.
 
-Classificação:
+### Regras normativas pendentes de validação
 
-- Completa: composição obrigatória atendida
 
-  e carga horária total igual ou superior a 200h.
 
-- Mínima: composição obrigatória atendida,
+- **RN-019:** Os critérios de composição, CBO e carga horária deverão respeitar as normas aplicáveis a cada modalidade de equipe.
 
-  mas carga horária total inferior a 200h.
+- **RN-020:** A obrigatoriedade de ACS deverá ser avaliada conforme a modalidade e as regras aplicáveis, não sendo considerada universal.
 
-- Incompleta: ausência de categoria obrigatória
+- **RN-021:** Critérios de carga horária mínima, aproveitamento de horas e composição profissional deverão ser confirmados antes de serem implementados como regras definitivas.
 
-  ou carga individual obrigatória não atendida.
+- **RN-022:** Regras específicas de eSF, eSB, eMulti, EMAD e EMAP deverão ser validadas conforme documentação oficial vigente.
 
-### 4.2 eSB — Código 71
+- **RN-023:** A classificação administrativa interna não deverá ser apresentada automaticamente como confirmação de elegibilidade para financiamento.
 
-| Requisito | Carga horária |
-| --- | --- |
-| Cirurgião-dentista | 40h |
-| Auxiliar em saúde bucal | 40h |
-| Total da equipe | 80h |
+- **RN-024:** Situações sem regra confirmada deverão permanecer disponíveis para análise e confirmação administrativa.
 
-Classificação administrativa:
 
-- Completa: composição e cargas atendidas.
 
-- Mínima: categorias presentes, mas carga
+## 3. Conferência de Faturamento
 
-  horária obrigatória insuficiente.
 
-- Incompleta: ausência de categoria obrigatória.
 
-A substituição por técnico em saúde bucal e
+### Identificação e associação
 
-as modalidades diferenciadas deverão ser
 
-validadas conforme as regras aplicáveis.
 
-### 4.3 eMulti — Código 72
+- **RN-025:** Os documentos importados para uma conferência deverão ser relacionados à mesma competência e ao prestador correspondente.
 
-Parâmetros preliminares:
+- **RN-026:** A associação de pacientes poderá considerar pequenas diferenças na escrita dos nomes.
 
-| Modalidade | CH mínima | Limite por categoria |
-| --- | --- | --- |
-| Estratégica | 100h | 40h |
-| Complementar | 200h | 80h |
-| Ampliada | 300h | 120h |
+- **RN-027:** Correspondências com baixo grau de confiança deverão ser encaminhadas para revisão manual.
 
-Carga horária individual de referência:
+- **RN-028:** Associações corrigidas ou confirmadas manualmente deverão ser consideradas na apresentação dos resultados da conferência.
 
-- Médicos: mínimo de 10h.
 
-- Demais profissionais: mínimo de 20h.
 
-Profissionais abaixo da carga horária mínima
+### Procedimentos e valores
 
-deverão ser sinalizados.
 
-Na avaliação administrativa, as horas de
 
-profissionais abaixo do mínimo não deverão
+- **RN-029:** Os procedimentos deverão ser agrupados por paciente e conforme os critérios definidos para o prestador.
 
-compor a carga horária válida.
+- **RN-030:** Lançamentos correspondentes deverão ser somados quando a fonte documental apresentar os procedimentos individualmente.
 
-O tratamento de horas excedentes por categoria
+- **RN-031:** Os critérios de cálculo e os valores esperados deverão ser configuráveis individualmente por prestador.
 
-deverá ser confirmado na documentação oficial.
+- **RN-032:** As regras poderão considerar quantidade, volume, procedimento ou outros critérios necessários à conferência.
 
-A relação de CBOs autorizados, as modalidades
+- **RN-033:** A conferência deverá identificar procedimentos ausentes, excedentes e divergências de valores.
 
-e as equipes vinculadas deverão ser validadas.
+- **RN-034:** As regras de um prestador não deverão ser aplicadas automaticamente a outro prestador.
 
-### 4.4 EMAD I — Código 22
+- **RN-035:** A identificação de uma divergência deverá permitir revisão humana antes de qualquer conclusão administrativa.
 
-| Categoria | CH mínima acumulada |
-| --- | --- |
-| Médicos | 40h |
-| Enfermeiros | 60h |
-| Técnicos de enfermagem | 120h |
-| Fisioterapeuta ou assistente social | 30h |
-| Total | 250h |
 
-As cargas horárias poderão ser distribuídas
 
-entre profissionais da mesma categoria,
+### Regras específicas dos prestadores
 
-respeitando os requisitos individuais aplicáveis.
 
-A ausência de categoria obrigatória caracteriza
 
-equipe incompleta.
+- **RN-036:** Os valores e critérios de conferência do prestador São Lucas deverão seguir a configuração cadastrada para esse prestador.
 
-A insuficiência de horas, com as categorias
+- **RN-037:** A configuração inicial de referência do São Lucas considera os valores de R$ 150 para 10 ml, R$ 300 para 20 ml, R$ 450 para 30 ml e R$ 150 para sedação.
 
-obrigatórias presentes, caracteriza equipe mínima.
+- **RN-038:** Quando aplicável, a conferência deverá considerar a quantidade de procedimentos, e não somente o volume informado.
 
-### 4.5 EMAP — Código 23
+- **RN-039:** As regras específicas deverão permitir ajustes futuros sem exigir alterações no código-fonte.
 
-- Mínimo de três profissionais elegíveis.
 
-- Carga horária total mínima de 90h.
 
-- Profissionais podem pertencer à mesma categoria,
+## 4. Segurança e permissões
 
-  desde que sejam elegíveis.
 
-- Validar os CBOs autorizados.
 
-- Validar a carga horária individual aplicável.
+- **RN-040:** O perfil Administrador poderá acessar os módulos CNES e Faturamento e suas configurações administrativas.
 
-A carga horária individual de referência
+- **RN-041:** O perfil Faturamento deverá ter acesso às funcionalidades de conferência de faturamento, respeitando as permissões definidas.
 
-levantada é de 20h, sujeita à confirmação
+- **RN-042:** As senhas deverão ser armazenadas utilizando mecanismo seguro de hash, nunca em texto puro.
 
-normativa definitiva.
+- **RN-043:** As permissões deverão ser verificadas pelo backend, não dependendo apenas dos controles apresentados na interface.
 
-### 4.6 eCR — Código 73
+- **RN-044:** Operações relevantes deverão manter registro de auditoria, identificando o usuário e a ação realizada.
 
-Equipe de Consultório na Rua.
 
-A composição deverá considerar a modalidade,
 
-as categorias profissionais e as cargas horárias.
+## 5. Backup e restauração
 
-Existem requisitos administrativos específicos
 
-que deverão ser configuráveis por equipe.
 
-A modalidade e os critérios normativos
+- **RN-045:** Os backups deverão ser gerados em formato protegido por criptografia.
 
-permanecem pendentes de validação definitiva.
+- **RN-046:** A transferência de backups entre computadores deverá ocorrer manualmente.
 
-### 4.7 eAPP — Código 74
+- **RN-047:** O Google Drive institucional poderá ser utilizado como local de armazenamento dos arquivos, conforme as políticas institucionais aplicáveis.
 
-Equipe de Atenção Primária Prisional.
+- **RN-048:** O Google Drive não deverá funcionar como banco de dados ou mecanismo de sincronização em tempo real.
 
-O sistema deverá considerar:
+- **RN-049:** Antes da restauração, o sistema deverá verificar a integridade e a compatibilidade do arquivo.
 
-- Modalidade da equipe.
+- **RN-050:** Uma cópia preventiva dos dados atuais deverá ser preservada antes de qualquer restauração.
 
-- Categorias profissionais obrigatórias.
+- **RN-051:** O sistema deverá informar a identificação e a data do backup para auxiliar na escolha do arquivo correto.
 
-- Carga horária individual.
 
-- Carga horária por categoria.
 
-- Composição mínima.
+## 6. Histórico de versões
 
-Os parâmetros definitivos dependem da
 
-consolidação das normativas aplicáveis.
-
-### 4.8 Demais tipos de equipe
-
-| Código | Tipo |
-| --- | --- |
-| 08 | EMSI |
-| 46 | EMAD II |
-| 47 | ECD |
-| 75 | eMAESM |
-| 76 | eAP |
-| 77 | EMAP-R |
-
-O catálogo é preliminar e deverá ser conferido
-
-com as tabelas oficiais vigentes.
-
-O sistema deverá permitir cadastrar novos
-
-tipos e modalidades sem depender de alterações
-
-no código para parâmetros já suportados.
-
-## 5. Afastamentos e desligamentos
-
-| Código | Regra |
-| --- | --- |
-| RN-024 | Preservar observações administrativas. |
-| RN-025 | Permitir registrar afastamentos e licenças. |
-| RN-026 | Preservar o histórico dos afastamentos. |
-| RN-027 | Contabilizar administrativamente a CH dos profissionais afastados que permanecem vinculados. |
-| RN-028 | Desconsiderar a CH após desligamento efetivo da equipe. |
-
-Licenças, férias e afastamentos sem desligamento
-
-não alteram automaticamente a classificação
-
-administrativa.
-
-## 6. Validação de CBOs
-
-| Código | Regra |
-| --- | --- |
-| RN-029 | Validar CBO conforme tipo e modalidade. |
-| RN-030 | Sinalizar CBOs não autorizados. |
-| RN-031 | Versionar tabelas de CBOs por vigência. |
-| RN-032 | Preservar regras de competências anteriores. |
-| RN-033 | Sinalizar excesso de CH por categoria. |
-| RN-034 | Validar equipes vinculadas quando aplicável. |
-| RN-035 | Não excluir automaticamente registros irregulares. |
-
-## 7. Avaliação normativa
-
-| Código | Regra |
-| --- | --- |
-| RN-036 | Separar avaliação administrativa da normativa. |
-| RN-037 | Identificar a modalidade da equipe. |
-| RN-038 | Considerar exceções normativas. |
-| RN-039 | Classificar como inconclusiva quando faltarem informações essenciais. |
-| RN-040 | Não alterar a classificação administrativa exclusivamente por divergência normativa. |
-
-A carga horária registrada no estabelecimento
-
-não deverá ser presumida como exclusiva
-
-de determinada equipe.
-
-## 8. Monitoramento de irregularidades
-
-- Registrar a primeira competência irregular.
-
-- Contabilizar competências consecutivas.
-
-- Emitir alertas preventivos.
-
-- Identificar irregularidades persistentes.
-
-- Encerrar a contagem após regularização comprovada.
-
-- Preservar o histórico das ocorrências.
-
-Os prazos de alerta deverão ser configuráveis
-
-conforme o tipo de equipe e a irregularidade.
-
-O sistema não deverá afirmar perda efetiva
-
-de financiamento sem informação suficiente.
-
-## 9. Gerenciamento dinâmico de normativas
-
-- Permitir cadastro manual de regras.
-
-- Permitir importação de regras via JSON.
-
-- Disponibilizar prompt padronizado.
-
-- Validar estrutura e consistência dos dados.
-
-- Registrar a fonte oficial e a vigência.
-
-- Simular o impacto antes da aprovação.
-
-- Exigir revisão administrativa.
-
-- Preservar versões anteriores.
-
-- Permitir reversão auditável de atualizações.
-
-O sistema não dependerá de APIs de
-
-inteligência artificial.
-
-A interpretação de documentos poderá ocorrer
-
-externamente, utilizando ferramentas gratuitas.
-
-Condições não suportadas pelo motor de regras
-
-deverão ser rejeitadas ou encaminhadas para
-
-implementação futura.
-
-## 10. Retenção de dados
-
-Política inicial proposta:
-
-- Manter as últimas três competências detalhadas.
-
-- Manter histórico resumido de pelo menos
-
-  doze competências.
-
-- Preservar irregularidades ainda abertas.
-
-- Utilizar backups rotativos.
-
-- Respeitar a política de retenção institucional.
-
-## 11. Segurança e privacidade
-
-- Não publicar dados pessoais no repositório.
-
-- Utilizar dados fictícios nos testes.
-
-- Não armazenar credenciais no código.
-
-- Registrar alterações relevantes para auditoria.
-
-### 11.1 Controle de acesso
-
-| Código | Regra |
-| --- | --- |
-| RN-041 | Disponibilizar duas contas individuais. |
-| RN-042 | Permitir autenticação por seleção de conta e senha. |
-| RN-043 | Conceder acesso integral ao Administrador. |
-| RN-044 | Restringir a conta Faturamento ao módulo de faturamento. |
-| RN-045 | Restringir alterações de normativas CNES ao Administrador. |
-| RN-046 | Validar permissões no back-end. |
-| RN-047 | Registrar o responsável por cada operação auditada. |
-| RN-048 | Não permitir cadastro público de usuários. |
-| RN-049 | Apresentar somente os módulos autorizados para cada conta. |
-
-## 12. Pendências normativas
-
-- [ ] Validar o catálogo oficial de equipes.
-
-- [ ] Consolidar os CBOs permitidos.
-
-- [ ] Confirmar cargas horárias individuais.
-
-- [ ] Confirmar modalidades e exceções.
-
-- [ ] Validar limites de carga horária das eMulti.
-
-- [ ] Validar regras de composição das eCR.
-
-- [ ] Validar regras de composição das eAPP.
-
-- [ ] Confirmar critérios de suspensão de recursos.
-
-- [ ] Cruzar integralmente os documentos de referência.
-
-- [ ] Registrar fontes oficiais e respectivas vigências.
-
-Nenhuma regra normativa pendente deverá ser
-
-tratada como definitivamente validada.
-
-## 13. Histórico de versões
 
 | Versão | Descrição |
+
 | --- | --- |
-| 0.1 | Consolidação inicial das regras de negócio. |
+
+| 0.1 | Levantamento inicial das regras de negócio. |
+
+| 0.2 | Organização das regras gerais, CNES, faturamento, segurança e backup, com identificação das regras normativas pendentes. |
+
+

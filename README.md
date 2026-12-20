@@ -1,125 +1,104 @@
-# HealthFlow
+﻿# Lunara
 
-> Plataforma de automação e gestão administrativa em saúde.
+> Aplicação desktop para apoio à gestão administrativa em saúde.
 
-## Sobre o projeto
+# Sobre o projeto
 
-O HealthFlow é um projeto de desenvolvimento de software
+O Lunara é um projeto de desenvolvimento de software voltado à organização e automação de processos administrativos em saúde.
 
-voltado à automação de processos administrativos em saúde,
+A aplicação será executada localmente em computadores Windows, com foco na gestão de equipes CNES e na conferência de faturamento de prestadores.
 
-com foco na gestão de equipes CNES e na conferência de
+O projeto possui caráter pessoal e educacional, buscando aplicar boas práticas de engenharia de software na resolução de necessidades reais do setor.
 
-faturamento de prestadores.
+# Módulos
 
-O projeto possui caráter educacional e busca aplicar boas
-
-práticas de engenharia de software na resolução de
-
-problemas reais.
-
-## Módulos
-
-### Gestão de Equipes CNES
+## Gestão de Equipes CNES
 
 - Importação de relatórios e planilhas.
-
 - Comparação entre competências.
-
 - Identificação de alterações nas equipes.
-
-- Validação da composição e carga horária.
-
-- Monitoramento de irregularidades.
-
-- Gerenciamento dinâmico de normativas.
-
+- Análise da composição e carga horária.
+- Identificação de pendências e inconsistências.
+- Consulta ao histórico das equipes.
+- Atualização das regras de composição conforme novas normativas, com apoio de IA e importação de regras estruturadas.
 - Exportação de relatórios.
 
-### Conferência de Faturamento
+## Conferência de Faturamento
 
-- Importação de documentos de faturamento.
+- Importação de planilhas, PDFs e imagens.
+- Cruzamento de informações de faturamento e justificativas.
+- Identificação e associação de pacientes e procedimentos.
+- Validação de valores e regras por prestador.
+- Identificação e revisão de divergências.
+- Geração de relatórios de conferência.
 
-- Cruzamento de informações.
+# Tecnologias previstas
 
-- Validação de valores e procedimentos.
+## Aplicação desktop e interface
 
-- Identificação de divergências.
-
-## Tecnologias previstas
-
-### Back-end
-
-- Java 21
-
-- Spring Boot
-
-- Spring Security
-
-- Maven
-
-### Front-end
-
+- Tauri
 - React
-
 - TypeScript
-
 - Vite
-
 - Tailwind CSS
 
-### Banco de dados
+## Back-end
 
-- PostgreSQL
+- Java 21
+- Spring Boot
+- Spring Security
+- Maven
 
+## Banco de dados
+
+- SQLite
 - Flyway
 
-### DevOps e qualidade
+## Processamento documental
 
-- Docker
+- Python
+- Pandas
+- OpenPyXL
+- PyMuPDF
+- OpenCV
+- Tesseract
+- RapidFuzz
+
+## DevOps e qualidade
 
 - GitHub Actions
-
 - SonarCloud
-
 - JUnit
-
 - Mockito
-
 - JaCoCo
 
-### Design
+## Design
 
 - Figma
 
-## Segurança e privacidade
+# Segurança e privacidade
 
-O projeto adota princípios de segurança e privacidade
+O projeto considera princípios de segurança e privacidade alinhados à LGPD.
 
-alinhados à LGPD.
+Os dados serão armazenados localmente em cada computador, com bancos independentes e sem sincronização automática entre máquinas.
 
-Todos os dados utilizados no repositório, nas demonstrações
+Estão previstos controle de acesso por perfil, auditoria e backups criptografados, com transferência manual entre computadores.
 
-e nos testes serão fictícios.
+Todos os dados utilizados no repositório, nas demonstrações e nos testes serão fictícios.
 
-## Documentação
+# Documentação
 
-A documentação técnica será disponibilizada na pasta
+A documentação do projeto está disponível na pasta `docs/`, incluindo documento-base, requisitos funcionais e não funcionais, regras de negócio e casos de uso.
 
-`docs/`, incluindo requisitos, regras de negócio,
+A documentação de arquitetura será incluída conforme a definição e validação da solução técnica.
 
-arquitetura e planejamento.
-
-## Status do projeto
+# Status do projeto
 
 Em desenvolvimento — fase de planejamento e documentação.
 
-## Aviso
+# Aviso
 
-O HealthFlow é um projeto independente, sem vínculo
+O Lunara é um projeto independente, sem vínculo oficial com o Ministério da Saúde ou com o DATASUS.
 
-oficial com o Ministério da Saúde ou com o DATASUS.
+Não substitui os sistemas oficiais nem a conferência das normativas vigentes.
 
-Não substitui os sistemas oficiais nem a conferência
-
-das normativas vigentes.

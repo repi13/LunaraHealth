@@ -1,6 +1,6 @@
-# HealthFlow — Documento Base
+# Lunara — Documento Base
 
-**Versão:** 0.2
+**Versão:** 0.3
 
 **Status:** Em desenvolvimento
 
@@ -8,358 +8,233 @@
 
 ## 1. Objetivo
 
-Desenvolver uma plataforma de automação administrativa
+Desenvolver o Lunara, uma aplicação desktop para auxiliar em atividades administrativas da saúde, automatizando processos de gestão de equipes CNES e conferência de faturamento de prestadores.
 
-em saúde, aplicando boas práticas de engenharia de
-
-software e segurança da informação.
+O projeto busca aplicar boas práticas de engenharia de software, segurança da informação, organização de dados e qualidade de código.
 
 ## 2. Escopo
 
 ### Módulo 1 — Gestão de Equipes CNES
 
-- Importação de relatórios RTF e planilhas XLSX.
-
-- Comparação de competências.
-
-- Identificação de alterações nas equipes.
-
-- Validação de composição e carga horária.
-
-- Classificação administrativa e normativa.
-
-- Monitoramento de irregularidades.
-
-- Gerenciamento dinâmico de normativas.
-
-- Exportação de planilhas.
+- Importação de relatórios RTF exportados do CNES e planilhas XLSX.
+- Identificação de estabelecimentos e equipes.
+- Comparação entre competências.
+- Identificação de equipes novas, alteradas ou ausentes.
+- Consulta de profissionais, CBOs e cargas horárias.
+- Verificação da composição das equipes conforme regras aplicáveis.
+- Classificação administrativa das equipes.
+- Identificação e acompanhamento de pendências.
+- Revisão e confirmação de alterações antes da atualização da base interna.
+- Exportação de planilhas com estrutura compatível com o modelo utilizado pelo setor.
 
 ### Módulo 2 — Conferência de Faturamento
 
-- Importação de documentos de prestadores.
-
-- Cruzamento de informações.
-
-- Validação de procedimentos e valores.
-
-- Identificação de divergências.
-
-O segundo módulo será detalhado após o desenvolvimento
-
-do módulo CNES.
+- Importação de planilhas e documentos de faturamento.
+- Leitura de faturas, relatórios e justificativas digitalizadas.
+- Identificação e associação de registros de pacientes.
+- Agrupamento de procedimentos por paciente.
+- Comparação entre procedimentos e valores apresentados nos documentos.
+- Identificação de procedimentos ausentes, excedentes ou divergentes.
+- Revisão manual de correspondências duvidosas.
+- Configuração de regras de conferência por prestador.
+- Geração de relatórios com os resultados da conferência.
 
 ## 3. Limites do sistema
 
-- Não realizar alterações nos sistemas oficiais.
+- Não realizar alterações diretamente nos sistemas oficiais.
+- Não importar listas de exoneração para determinar a composição das equipes.
+- Não substituir a análise e a decisão administrativa humana.
+- Não presumir perda de financiamento exclusivamente pela classificação administrativa de uma equipe.
+- Não considerar regras ainda não validadas como exigências normativas definitivas.
+- Não realizar alterações automáticas nos dados internos sem possibilidade de revisão quando o processo exigir confirmação.
+- Não utilizar dados pessoais reais em testes e demonstrações.
 
-- Não importar listas de exoneração.
+## 4. Funcionamento geral
 
-- Não substituir a análise administrativa humana.
+O Lunara será uma aplicação desktop executada localmente em computadores Windows.
 
-- Não presumir perda de financiamento exclusivamente
+Cada computador terá sua própria instalação e base de dados, sem edição simultânea ou sincronização automática entre máquinas na primeira versão.
 
-  pela classificação administrativa de uma equipe.
+O funcionamento não dependerá de conexão permanente com a internet. As atualizações do sistema e a transferência de backups poderão exigir conexão.
 
-## 4. Fluxo operacional
+O aplicativo deverá ser iniciado por um atalho convencional do Windows, sem exigir que os usuários iniciem manualmente servidores, bancos de dados ou terminais.
 
-1. Importar os documentos.
+## 5. Fluxo operacional
 
+### Gestão de Equipes CNES
+
+1. Importar o relatório ou a planilha da competência.
 2. Extrair e identificar os registros.
+3. Comparar as informações com a base interna e competências anteriores.
+4. Identificar equipes novas, alterações e ausências.
+5. Aplicar as regras de validação disponíveis.
+6. Apresentar resultados, diferenças e pendências.
+7. Permitir revisão e confirmação das alterações.
+8. Atualizar a base interna.
+9. Exportar a planilha atualizada.
 
-3. Comparar com a competência anterior.
+### Conferência de Faturamento
 
-4. Aplicar as regras de validação.
+1. Importar os documentos do prestador.
+2. Extrair informações das planilhas, faturas e justificativas.
+3. Identificar pacientes e procedimentos.
+4. Agrupar os registros correspondentes.
+5. Aplicar as regras configuradas para o prestador.
+6. Identificar divergências e correspondências duvidosas.
+7. Permitir revisão manual.
+8. Gerar o resultado da conferência.
 
-5. Apresentar alterações e divergências.
+## 6. Regras gerais
 
-6. Revisar e confirmar as alterações.
+As regras administrativas e normativas da gestão CNES deverão ser avaliadas separadamente.
 
-7. Atualizar a base interna.
-
-8. Exportar a planilha atualizada.
-
-## 5. Regras de negócio
-
-As regras administrativas e normativas serão
-
-avaliadas independentemente.
-
-Classificações internas:
+Classificações administrativas internas:
 
 - Completa.
-
 - Mínima.
-
 - Incompleta.
-
 - Inativa.
-
 - A confirmar.
 
-Na exportação administrativa, equipes mínimas e
+Na exportação administrativa, equipes classificadas como Mínimas ou Incompletas serão apresentadas como Mínimas, conforme o padrão utilizado pelo setor.
 
-incompletas serão apresentadas como mínimas.
+Licenças e afastamentos sem desligamento não deverão reduzir a carga horária administrativa.
 
-Licenças e afastamentos sem desligamento não
+CNES e INE serão utilizados na identificação de estabelecimentos e equipes.
 
-reduzem a carga horária administrativa.
+A identificação de profissionais deverá considerar os identificadores disponíveis e possíveis ambiguidades.
 
-CNES e INE serão utilizados para identificar
+A carga horária cadastrada para um estabelecimento não deverá ser presumida como exclusiva de uma equipe.
 
-estabelecimentos e equipes.
+As regras específicas dos módulos serão detalhadas em `regras-de-negocio.md`.
 
-A identificação de profissionais sem identificador
+## 7. Dados e armazenamento
 
-único deverá considerar possíveis ambiguidades.
+O armazenamento principal será realizado localmente, utilizando SQLite.
 
-A carga horária no estabelecimento não deverá
+As alterações estruturais do banco de dados serão controladas por migrações versionadas com Flyway.
 
-ser presumida como exclusiva da equipe.
+O sistema deverá manter histórico das informações relevantes para comparação entre competências e rastreabilidade das alterações.
 
-As regras específicas serão documentadas em
+A retenção de dados e os mecanismos de backup deverão considerar a necessidade operacional, a integridade das informações e as políticas institucionais aplicáveis.
 
-`regras-de-negocio.md`.
+Os backups destinados à transferência entre computadores deverão ser protegidos por criptografia e transferidos manualmente, sem utilizar serviços de armazenamento em nuvem como banco de dados ou mecanismo de sincronização em tempo real.
 
-## 6. Gerenciamento de normativas
+## 8. Segurança e perfis de acesso
 
-O sistema deverá permitir:
+O sistema deverá possuir autenticação individual e controle de acesso por perfil.
 
-- Cadastro e edição manual de regras.
+Perfis previstos:
 
-- Importação de regras em formato JSON.
+| Perfil | Acesso |
+| --- | --- |
+| Administrador | Acesso aos módulos e configurações administrativas. |
+| Faturamento | Acesso ao módulo de conferência de faturamento. |
 
-- Disponibilização de prompt padronizado.
+As permissões deverão ser verificadas no back-end.
 
-- Validação estrutural e lógica das regras.
+As senhas deverão ser armazenadas utilizando mecanismos seguros de hash, sem credenciais fixas no código-fonte.
 
-- Cadastro de tipos e modalidades de equipes.
+O sistema deverá registrar operações relevantes para auditoria e proteger informações pessoais e documentos importados.
 
-- Simulação de impacto das alterações.
+Não haverá cadastro público de usuários.
 
-- Revisão e aprovação administrativa.
+## 9. Tecnologias definidas
 
-- Versionamento por vigência.
+### Aplicação desktop e interface
 
-- Histórico e reversão de atualizações.
-
-- Registro das fontes oficiais.
-
-Não haverá integração paga com inteligência
-
-artificial.
-
-A interpretação de documentos poderá ocorrer
-
-externamente, utilizando ferramentas gratuitas.
-
-Regras com condições ainda não suportadas pelo
-
-motor de validação poderão exigir alterações
-
-no código-fonte.
-
-## 7. Retenção de dados
-
-Proposta inicial:
-
-- Manter as últimas três competências detalhadas.
-
-- Manter histórico resumido de pelo menos
-
-  doze competências.
-
-- Preservar o início de irregularidades abertas.
-
-- Utilizar backups rotativos.
-
-- Testar a restauração dos dados.
-
-Os prazos deverão respeitar a política de
-
-retenção aplicável ao ambiente de implantação.
-
-## 8. Arquitetura proposta
-
-Aplicação web modular, com separação entre
-
-front-end, back-end e banco de dados.
+- Tauri.
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
 
 ### Back-end
 
 - Java 21.
-
 - Spring Boot.
-
 - Spring Security.
-
 - Maven.
-
-- API REST.
-
-- OpenAPI.
-
-- Jackson.
-
-- JSON Schema.
-
-### Front-end
-
-- React.
-
-- TypeScript.
-
-- Vite.
-
-- Tailwind CSS.
 
 ### Banco de dados
 
-- PostgreSQL.
-
+- SQLite.
 - Flyway.
+
+### Processamento de documentos
+
+- Python.
+- Pandas.
+- OpenPyXL.
+- PyMuPDF.
+- OpenCV.
+- Tesseract.
+- RapidFuzz.
+
+### Testes e qualidade
+
+- JUnit.
+- Mockito.
+- JaCoCo.
+- SonarCloud.
+- GitHub Actions.
 
 ### Ferramentas de desenvolvimento
 
+- Git e GitHub.
 - IntelliJ IDEA.
-
 - Visual Studio Code.
-
-- DBeaver.
-
-- Docker Desktop.
-
 - PowerShell.
-
 - Figma.
 
-### DevOps e qualidade
-
-- Git e GitHub.
-
-- GitHub Actions.
-
-- Docker Compose.
-
-- SonarCloud.
-
-- JUnit.
-
-- Mockito.
-
-- JaCoCo.
-
-Bibliotecas adicionais serão avaliadas conforme
-
-as necessidades de implementação.
-
-## 9. Segurança e privacidade
-
-- Aplicar princípios da LGPD.
-- Implementar autenticação com Spring Security.
-- Disponibilizar duas contas individuais.
-- Implementar login por seleção de conta e senha.
-- Controlar o acesso aos módulos conforme o perfil.
-- Validar permissões diretamente no back-end.
-- Armazenar senhas utilizando hash seguro.
-- Proteger contra tentativas repetidas de login.
-- Encerrar sessões por inatividade.
-- Proteger credenciais.
-- Registrar operações individuais para auditoria.
-- Utilizar dados fictícios em testes e demonstrações.
-- Não publicar documentos reais ou dados pessoais.
-- Manter arquivos sensíveis fora do repositório.
-
-### 9.1 Perfis de acesso
-
-| Conta | Perfil | Acesso |
-| --- | --- | --- |
-| Administrador | ROLE_ADMIN | Acesso integral |
-| Faturamento | ROLE_FATURAMENTO | Apenas conferência de faturamento |
-
-### 9.2 Autenticação
-
-A tela inicial apresentará as duas contas disponíveis.
-
-O usuário deverá selecionar sua conta e informar
-somente a senha correspondente.
-
-As contas serão provisionadas durante a configuração
-do sistema, sem credenciais fixas no código-fonte.
-
-Não haverá cadastro público, gerenciamento de usuários
-pela interface ou criação de perfis personalizados.
+A integração e o empacotamento dos componentes serão validados durante a implementação.
 
 ## 10. Metodologia de desenvolvimento
 
-- Repositório público.
-
-- Documentação versionada.
-
-- GitHub Issues.
-
-- Conventional Commits.
-
-- Branches por funcionalidade.
-
-- Pull Requests.
-
-- Proteção da branch main.
-
-- Integração contínua.
-
+- Documentação versionada no repositório.
+- Organização das atividades por GitHub Issues.
+- Commits seguindo Conventional Commits.
+- Desenvolvimento em branches por funcionalidade.
+- Pull Requests para integração das alterações.
+- Proteção da branch principal.
+- Integração contínua com GitHub Actions.
 - Testes automatizados.
+- Meta de cobertura mínima de 80% do código novo.
+- Verificação do Quality Gate antes dos Pull Requests.
+- Registro de evidências visuais em marcos relevantes.
 
-- Cobertura mínima de 80% do código novo.
-
-- Verificação de cobertura antes dos Pull Requests.
-
-- Preservação das branches integradas.
-
-- Evidências visuais apenas em marcos relevantes.
+O desenvolvimento será incremental, priorizando simplicidade, segurança, manutenção e validação de cada etapa.
 
 ## 11. Roadmap
 
-1. Planejamento e requisitos.
-
-2. Repositório e documentação.
-
-3. UX/UI e prototipação no Figma.
-
-4. Arquitetura e ambiente de desenvolvimento.
-
-5. Importação e comparação de dados.
-
-6. Motor de regras e gestão de normativas.
-
-7. Front-end e integração.
-
-8. Segurança, testes e implantação.
-
-9. Módulo de conferência de faturamento.
+1. Planejamento e levantamento de requisitos.
+2. Documentação e organização do repositório.
+3. Prototipação e identidade visual.
+4. Definição e validação da arquitetura.
+5. Preparação do ambiente de desenvolvimento.
+6. Implementação da estrutura inicial do aplicativo.
+7. Desenvolvimento do módulo CNES.
+8. Desenvolvimento do módulo de faturamento.
+9. Segurança, testes e controle de qualidade.
+10. Empacotamento, instalação e validação no Windows.
+11. Documentação final e conclusão do projeto.
 
 ## 12. Pendências
 
-- Validação integral das normativas oficiais.
-
-- Consolidação dos CBOs permitidos.
-
-- Confirmação das modalidades e exceções.
-
-- Validação dos critérios de suspensão de recursos.
-
-- Cruzamento integral dos documentos de referência.
-
-- Identificação segura de profissionais.
-
-- Definição da política de backups.
-
-- Definição das metas de desempenho.
-
-- Modelagem definitiva do banco de dados.
+- Validação das regras normativas aplicáveis às modalidades de equipes.
+- Consolidação dos CBOs e respectivas exigências.
+- Confirmação de exceções e critérios específicos de composição.
+- Validação dos critérios relacionados à elegibilidade de financiamento.
+- Definição final da identificação de profissionais.
+- Definição dos prazos de retenção e rotação de backups.
+- Validação da integração entre Tauri, Java e Python.
+- Validação do empacotamento e da instalação no Windows.
+- Definição das metas quantitativas de desempenho.
 
 ## 13. Histórico de versões
 
 | Versão | Descrição |
 | --- | --- |
 | 0.1 | Levantamento inicial de requisitos. |
-| 0.2 | Gestão dinâmica de normativas, prototipação, metodologia e reorganização do roadmap. |
+| 0.2 | Inclusão da gestão de normativas, prototipação e reorganização do planejamento. |
+| 0.3 | Atualização do nome, escopo, funcionamento desktop local, tecnologias e planejamento do Lunara. |
